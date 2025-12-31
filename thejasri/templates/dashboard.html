@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+            <h2>My Dashboard</h2>
+            <p style="color: var(--text-muted);">Welcome back, John Doe</p>
+        </div>
+        <span
+            style="background: white; padding: 0.5rem 1rem; border-radius: 99px; font-size: 0.9rem; border: 1px solid #e2e8f0;">
+            Last updated: Today, 9:00 AM
+        </span>
+    </div>
+
+    <!-- Vitals Grid -->
+    <div class="dashboard-grid">
+        {% for vital in vitals %}
+        <div class="card vital-card">
+            <div class="vital-icon {{ vital.color }} bg-opacity-10">
+                <i class="fa-solid {{ vital.icon }} {{ vital.color }}"></i>
+            </div>
+            <div class="vital-info">
+                <h3>{{ vital.name }}</h3>
+                <div class="vital-value">{{ vital.value }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Appointments -->
+    <div class="card appointments-section" style="padding: 0; overflow: hidden;">
+        <div
+            style="padding: 2rem; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="margin: 0; font-size: 1.5rem;">Upcoming Appointments</h2>
+            <a href="{{ url_for('appointment') }}"
+                style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem;">+ New Appointment</a>
+        </div>
+
+        <div>
+            {% for apt in appointments %}
+            <div class="appointment-item">
+                <div class="appointment-date">
+                    {% set date_parts = apt.date.split('-') %}
+                    <span class="day">{{ date_parts[2] }}</span>
+                    <span class="month">
+                        {% if date_parts[1] == '05' %}MAY
+                        {% elif date_parts[1] == '06' %}JUN
+                        {% else %}{{ date_parts[1] }}
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="appointment-details">
+                    <h4>{{ apt.doctor }}</h4>
+                    <p>{{ apt.specialty }}</p>
+                </div>
+                <div class="appointment-time">
+                    <i class="fa-regular fa-clock" style="margin-right: 0.5rem;"></i>{{ apt.time }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

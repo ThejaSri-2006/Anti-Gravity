@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Book an Appointment</h2>
+
+        <form action="{{ url_for('appointment') }}" method="POST">
+            <div class="form-group">
+                <label for="doctor">Select Doctor</label>
+                <select id="doctor" name="doctor" class="form-control">
+                    <option value="">Choose a specialist...</option>
+                    <option value="dr_smith">Dr. Smith (Cardiology)</option>
+                    <option value="dr_jones">Dr. Jones (Dermatology)</option>
+                    <option value="dr_williams">Dr. Williams (Pediatrics)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" name="date" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Reason for Visit</label>
+                <textarea id="reason" name="reason" rows="4" class="form-control"
+                    placeholder="Briefly describe your symptoms..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

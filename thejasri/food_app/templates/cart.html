@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding-top: 2rem;">
+    <h1>Your Cart</h1>
+
+    {% if cart %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart %}
+            <tr>
+                <td>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <img src="{{ url_for('static', filename=item.img) }}" alt="{{ item.name }}"
+                            style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                        <div>
+                            <strong>{{ item.name }}</strong>
+                            <br><small style="color: grey;">{{ item.desc }}</small>
+                        </div>
+                    </div>
+                </td>
+                <td>${{ item.price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        <p style="color: grey;">Total Amount</p>
+        <div class="total-price">${{ "%.2f"|format(total) }}</div>
+    </div>
+
+    <div style="text-align: right; display: flex; justify-content: flex-end; gap: 1rem;">
+        <a href="{{ url_for('clear_cart') }}" class="btn"
+            style="background: white; color: var(--accent); border: 2px solid var(--accent);">Clear Cart</a>
+        <a href="{{ url_for('checkout') }}" class="btn">Proceed to Checkout <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    {% else %}
+    <div style="text-align: center; padding: 4rem; color: var(--text-muted);">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added anything yet.</p>
+        <a href="{{ url_for('menu') }}" class="btn" style="margin-top: 1rem;">Browse Menu</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
